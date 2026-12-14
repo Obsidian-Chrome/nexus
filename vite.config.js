@@ -50,6 +50,12 @@ export default defineConfig({
   plugins: [react(), copyPublicExcludeMp3()],
   base: './', // Chemin relatif pour gh-pages
   build: {
+    rollupOptions: {
+      input: {
+        nexus: path.resolve('index.html'),
+        diceSystem: path.resolve('systeme-de-des.html'),
+      },
+    },
     copyPublicDir: false // Désactiver la copie automatique, on utilise notre plugin
   }
 })

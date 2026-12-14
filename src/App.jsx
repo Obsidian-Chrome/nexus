@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { ExternalLink, Globe, Users, Music, Briefcase, BookOpen, ArrowLeft, Search, Clock, MapPin, Home, Download, Upload, Heart, MessageCircle, Send, Bookmark, Monitor, Play, Calendar, Radio as RadioIcon } from 'lucide-react'
+import { Dices, ExternalLink, Globe, Users, Music, Briefcase, BookOpen, ArrowLeft, Search, Clock, MapPin, Home, Download, Upload, Heart, MessageCircle, Send, Bookmark, Monitor, Play, Calendar, Radio as RadioIcon } from 'lucide-react'
 import annuaireData from './data/annuaire.json'
 import artistesData from './data/artistes.json'
 import reseauxData from './data/reseaux.json'
@@ -988,10 +988,10 @@ function App() {
         )}
 
         {selectedCategory && selectedCategory.title === 'RESSOURCES' && (
-          <div className="fixed inset-0 bg-black z-50 overflow-y-auto flex flex-col relative">
+          <div className="fixed inset-0 bg-black z-50 overflow-y-auto flex flex-col">
             <HexagonBackground />
             <div className="flex-grow relative z-10">
-              <div className="max-w-7xl mx-auto p-8 pb-16">
+              <div className="max-w-7xl mx-auto p-4 sm:p-8 pb-16">
                 <button
                 onClick={() => {
                   window.location.hash = ''
@@ -1005,7 +1005,7 @@ function App() {
 
               <header className="mb-8">
                 <div className="text-center mb-8">
-                  <h1 className="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-white tracking-[0.15em] mb-4 drop-shadow-[0_0_20px_rgba(6,182,212,0.6)]">RESSOURCES</h1>
+                  <h1 className="text-3xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-white tracking-[0.15em] mb-4 drop-shadow-[0_0_20px_rgba(6,182,212,0.6)]">RESSOURCES</h1>
                   <div className="flex items-center justify-center gap-4">
                     <div className="h-px w-12 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
                     <div className="w-1.5 h-1.5 rounded-full bg-cyan-500/80 shadow-[0_0_8px_rgba(6,182,212,0.6)]"></div>
@@ -1037,7 +1037,7 @@ function App() {
                 <div className="mb-6">
                   <div className="text-gray-400 text-xs font-bold mb-3 uppercase tracking-wider">Filtrer par tag</div>
                   <div className="flex flex-wrap gap-2">
-                    {['PyonPix', 'Meuble', 'Meuble de jardin', 'Mascotte', 'Utilitaire'].map(tag => (
+                    {['PyonPix', 'Meuble', 'Meuble de jardin', 'Mascotte', 'Utilitaire', 'Jeu de rôle'].map(tag => (
                       <button
                         key={tag}
                         onClick={() => {
@@ -1062,6 +1062,13 @@ function App() {
 
               {(() => {
                 const ressourcesData = [
+                  {
+                    title: 'Système FFXIV',
+                    description: 'Création de fiches de personnage, livre de règles et installation de MasterEvent.',
+                    url: './systeme-de-des.html',
+                    tags: ['Jeu de rôle', 'Utilitaire'],
+                    icon: Dices
+                  },
                   {
                     title: 'PyonPix: Night City',
                     description: 'Timelapse 24h de Night City synchronisé avec l\'heure UTC+1',
@@ -1158,7 +1165,9 @@ function App() {
                           className="block bg-zinc-900/50 border border-zinc-800 p-4 hover:border-zinc-700 transition-colors"
                         >
                           <div className="flex items-center gap-3">
-                            {ressource.tags.includes('PyonPix') ? (
+                            {ressource.icon ? (
+                              <ressource.icon className="w-6 h-6 text-white flex-shrink-0" />
+                            ) : ressource.tags.includes('PyonPix') ? (
                               <Monitor className="w-6 h-6 text-white flex-shrink-0" />
                             ) : ressource.title === 'Listingway' ? (
                               <ExternalLink className="w-6 h-6 text-white flex-shrink-0" />
